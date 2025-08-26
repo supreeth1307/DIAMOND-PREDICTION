@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Registration</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #fefcea, #f1daff);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      color: #6c0ba9;
+      margin-bottom: 30px;
+      animation: fadeInDown 1s ease;
+    }
+
+    form {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+      animation: fadeIn 1.5s ease;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    textarea {
+      resize: vertical;
+      height: 80px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 25px;
+      background: #6c0ba9;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #500881;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📝 Registration</h1>
+
+  <form onsubmit="handleSubmit(event)">
+    <label for="name">Name:</label>
+    <input type="text" id="name" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" required>
+
+    <label for="degree">Degree:</label>
+    <input type="text" id="degree" required>
+
+    <label for="branch">Branch:</label>
+    <input type="text" id="branch" required>
+
+    <label for="college">College:</label>
+    <input type="text" id="college" required>
+
+    <label for="domain">Domain you are interested in:</label>
+    <select id="domain" required>
+      <option value="">-- Select Domain --</option>
+      <option value="AI/ML">AI/ML</option>
+      <option value="Web Development">Web Development</option>
+      <option value="Cybersecurity">Cybersecurity</option>
+      <option value="Data Science">Data Science</option>
+      <option value="IoT">IoT</option>
+      <option value="Blockchain">Blockchain</option>
+    </select>
+
+    <label for="contact">Contact No:</label>
+    <input type="tel" id="contact" pattern="[0-9]{10}" required>
+
+    <label for="idea">Project Idea (if any):</label>
+    <textarea id="idea" placeholder="Describe your project idea..."></textarea>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+      alert("✅ Your registration has been submitted!");
+      // Later you can send this data to a server here
+    }
+  
+  
+    function handleSubmit(event) {
+      event.preventDefault();
+  
+      const project = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        degree: document.getElementById("degree").value,
+        branch: document.getElementById("branch").value,
+        college: document.getElementById("college").value,
+        domain: document.getElementById("domain").value,
+        contact: document.getElementById("contact").value,
+        idea: document.getElementById("idea").value
+      };
+  
+      // Save to localStorage
+      let projects = JSON.parse(localStorage.getItem("projects")) || [];
+      projects.push(project);
+      localStorage.setItem("projects", JSON.stringify(projects));
+  
+      // Redirect
+      window.location.href = "CSE.html";
+    }
+  </script>
+  
+
+</body>
+</html>
